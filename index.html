@@ -5,88 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7eee9">
   <meta name="description" content="Practise natural French connectors for TEF Canada writing.">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icon.svg">
-  <link rel="stylesheet" href="./styles.css">
-  <title>TEF Connectors Lab</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <title>TEF Connectors Lab · V2</title>
 </head>
 <body>
 <header class="topbar">
-  <div class="mark">C</div>
-  <div class="brand"><strong>TEF Connectors Lab</strong><span>TEF Canada · Expression écrite</span></div>
-  <button id="installBtn" class="install" hidden>Install app</button>
+  <div class="brand-mark">C</div>
+  <div class="brand-copy"><strong>TEF Connectors Lab</strong><span>Version 2 · Natural French for TEF</span></div>
+  <button id="installBtn" class="install-btn" hidden>Install</button>
 </header>
-
 <main>
   <section class="hero">
-    <p class="eyebrow">LEARN BY ASSOCIATION</p>
-    <h1>Make your French<br><em>flow naturally.</em></h1>
-    <p class="intro">Practise connectors in short narrative sentences inspired by TEF Canada writing: real situations, natural phrasing, and passé composé + imparfait.</p>
+    <div class="eyebrow">TEF CANADA · EXPRESSION ÉCRITE</div>
+    <h1>Make connectors<br><em>stick.</em></h1>
+    <p>Practise connectors in short stories using the passé composé and imparfait. Learn both their meaning and the groups they belong to.</p>
     <div class="stats">
-      <div><b id="statDone">0</b><span>answered</span></div>
-      <div><b id="statAccuracy">—</b><span>accuracy</span></div>
-      <div><b id="statStreak">0</b><span>best streak</span></div>
+      <div><strong id="masteredCount">0</strong><span>correct answers</span></div>
+      <div><strong id="streakCount">0</strong><span>best streak</span></div>
+      <div><strong id="accuracyCount">—</strong><span>accuracy</span></div>
     </div>
   </section>
-
   <nav class="tabs">
     <button class="tab active" data-view="practice">Practice</button>
     <button class="tab" data-view="library">Connector groups</button>
     <button class="tab" data-view="progress">Progress</button>
   </nav>
-
-  <section id="practice" class="view">
-    <div class="heading-row">
-      <div><p class="eyebrow">TWO-PART EXERCISE</p><h2>Understand the connection</h2></div>
-      <span class="counter" id="counter">1 / 20</span>
+  <section id="practiceView" class="view">
+    <div class="section-heading">
+      <div><div class="eyebrow">MIXED PRACTICE</div><h2>Train your instincts</h2></div>
+      <span id="questionCounter" class="counter">1 / 30</span>
     </div>
-    <label class="filter-label" for="filter">Focus on a group</label>
-    <select id="filter" class="filter"><option value="all">All connector groups</option></select>
-
-    <article class="card">
-      <div class="card-top"><span id="groupTag" class="tag">CHRONOLOGY</span><span class="level">CORE VOCABULARY</span></div>
-      <p class="prompt">Read the sentence. Choose the expressions that could replace the highlighted connector <b>in this context</b>.</p>
-      <div class="sentence" id="sentence"></div>
-      <div class="translation" id="translation"></div>
-      <div class="target">Connector in the sentence: <strong id="target"></strong></div>
-
-      <section class="task">
-        <div class="task-head"><span class="number">1</span><div><b>Find the equivalents</b><small>Select all expressions with a similar meaning in this sentence.</small></div></div>
-        <div id="equivalentOptions" class="choices"></div>
-      </section>
-      <section class="task">
-        <div class="task-head"><span class="number">2</span><div><b>Identify its function</b><small>Select every group that describes what the connector is doing here.</small></div></div>
-        <div id="groupOptions" class="choices groups"></div>
-      </section>
-      <div id="feedback" class="feedback" hidden aria-live="polite"></div>
-      <div class="buttons">
-        <button id="check" class="primary">Check answers</button>
-        <button id="next" class="secondary" hidden>Next question →</button>
+    <div class="filter-row">
+      <label for="typeFilter">Exercise type</label>
+      <select id="typeFilter">
+        <option value="all">All exercise types</option>
+        <option value="equiv">Equivalent expressions</option>
+        <option value="blank">Fill the blank</option>
+        <option value="group">Complete the group</option>
+      </select>
+      <button id="shuffleBtn" class="small-btn">Shuffle</button>
+    </div>
+    <article class="question-card">
+      <div class="question-meta"><span id="typeTag" class="tag">EQUIVALENTS</span><span id="difficulty" class="difficulty">CORE</span></div>
+      <p id="prompt" class="instruction">Choose the expressions that could replace the connector without changing the meaning.</p>
+      <div id="sentence" class="sentence"></div>
+      <div id="targetLine" class="target-line"></div>
+      <div id="answerArea"></div>
+      <div id="feedback" class="feedback" aria-live="polite" hidden></div>
+      <div class="actions">
+        <button id="checkBtn" class="primary-btn">Check answer</button>
+        <button id="nextBtn" class="secondary-btn" hidden>Next question →</button>
       </div>
     </article>
-    <p class="note"><b>Remember:</b> connectors are not always perfect synonyms. Choose what preserves the meaning of this particular sentence. Read the French sentence aloud after checking.</p>
+    <p class="tip"><strong>Study tip:</strong> Some connectors are close in meaning but not interchangeable in every sentence. Choose the option that works naturally in this specific context.</p>
   </section>
-
-  <section id="library" class="view" hidden>
-    <div class="heading-row"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Connector groups</h2></div></div>
-    <p class="muted">Learn expressions as families. Tap “Practise this group” to focus your exercises.</p>
-    <div id="libraryContent" class="library"></div>
+  <section id="libraryView" class="view" hidden>
+    <div class="section-heading"><div><div class="eyebrow">MEMORY MAP</div><h2>Connector groups</h2></div></div>
+    <p class="muted">Learn each group as a family. The practice section will ask you to recall missing members without showing the group name as a hint.</p>
+    <div id="libraryGroups" class="library-groups"></div>
   </section>
-
-  <section id="progress" class="view" hidden>
-    <div class="heading-row"><div><p class="eyebrow">YOUR LEARNING</p><h2>Progress</h2></div></div>
-    <article class="card progress-card">
-      <div class="big-stat"><b id="overall">—</b><span>overall accuracy</span></div>
-      <div class="bar"><div id="barFill"></div></div>
-      <p id="progressText" class="muted">Complete exercises to build your learning history.</p>
-    </article>
-    <h3>By connector group</h3>
-    <div id="groupProgress" class="group-progress"></div>
-    <button id="reset" class="reset">Reset progress on this device</button>
+  <section id="progressView" class="view" hidden>
+    <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING</div><h2>Progress</h2></div></div>
+    <div class="progress-card">
+      <div class="progress-big"><strong id="progressAccuracy">—</strong><span>overall accuracy</span></div>
+      <div class="progress-track"><div id="progressFill"></div></div>
+      <p id="progressSummary" class="muted">Complete practice questions to build your history.</p>
+    </div>
+    <h3>By exercise type</h3><div id="typeProgress" class="group-progress"></div>
+    <button id="resetBtn" class="reset-btn">Reset my progress</button>
   </section>
 </main>
-<footer>TEF Connectors Lab · Progress is saved on this device.</footer>
-<script src="./app.js"></script>
+<footer>Built for steady TEF practice · Your progress stays on this device.</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
