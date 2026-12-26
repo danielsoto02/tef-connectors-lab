@@ -102,15 +102,15 @@
 
   <section id="roulette" class="view" hidden>
     <div class="heading-row"><div><p class="eyebrow">V3 · SPELLING CHALLENGE</p><h2>Connector roulette</h2></div><span class="counter">Spin · recall · spell</span></div>
-    <p class="muted">Spin the wheel to get a connector group. Then type the five connectors you remember from that family. Accents and spelling matter, but capital letters do not.</p>
+    <p class="muted">Spin the wheel to get one of the connector groups from the Connector groups library. Then type every connector listed in that group. Accents and spelling matter, but capital letters do not.</p>
     <article class="card roulette-card">
-      <div class="wheel-wrap"><div class="wheel-pointer" aria-hidden="true"></div><canvas id="rouletteWheel" width="340" height="340" aria-label="Roulette wheel with six connector groups"></canvas></div>
+      <div class="wheel-wrap"><div class="wheel-pointer" aria-hidden="true"></div><canvas id="rouletteWheel" width="340" height="340" aria-label="Roulette wheel with connector groups from the library"></canvas></div>
       <div class="wheel-result" id="wheelResult">Your group will appear here.</div>
       <button id="spinWheel" class="primary spin-button">SPIN THE WHEEL</button>
     </article>
     <article id="rouletteEntry" class="card roulette-entry" hidden>
-      <div class="card-top"><span id="rouletteGroupTag" class="tag">GROUP</span><span class="level">5 CONNECTORS</span></div>
-      <h3 class="roulette-prompt">Write five connectors from this group.</h3>
+      <div class="card-top"><span id="rouletteGroupTag" class="tag">GROUP</span><span id="rouletteCount" class="level">CONNECTORS</span></div>
+      <h3 id="roulettePrompt" class="roulette-prompt">Write all the connectors from this group.</h3>
       <p class="muted">Enter one connector in each space. You can write them in any order. Try from memory before checking the library.</p>
       <div id="rouletteInputs" class="roulette-inputs"></div>
       <div class="buttons"><button id="reviewRoulette" class="primary">Review my answers</button></div>

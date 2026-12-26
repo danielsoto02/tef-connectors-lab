@@ -145,50 +145,34 @@ $("installBtn").addEventListener("click",async()=>{if(!deferredInstall)return;de
 fillFilters();renderLibrary();startQueue();updateStats();
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 
-// V3: connector roulette spelling challenge.
-const ROULETTE_GROUPS = {
-  chronology: {label:"Chronology / sequence", items:[
-    ["À ce moment-là","En ese momento"],["Ensuite","Después / luego"],["Puis","Luego / después"],["Soudain","De repente"],["Pendant ce temps","Mientras tanto"]
-  ]},
-  addition: {label:"Addition / further information", items:[
-    ["De plus","Además"],["Par ailleurs","Por otra parte"],["En outre","Además"],["Également","También"],["De même","Del mismo modo"]
-  ]},
-  explanation: {label:"Explanation / cause", items:[
-    ["En effet","En efecto"],["Car","Porque / pues"],["Puisque","Ya que / puesto que"],["Étant donné que","Dado que"],["À cause de","A causa de"]
-  ]},
-  contrast: {label:"Contrast / opposition", items:[
-    ["Cependant","Sin embargo"],["Pourtant","Sin embargo / no obstante"],["Toutefois","No obstante"],["Malgré cela","A pesar de ello"],["En revanche","En cambio"]
-  ]},
-  consequence: {label:"Consequence / result", items:[
-    ["Alors","Entonces"],["Ainsi","Así / de este modo"],["Par conséquent","Por consiguiente"],["C'est pourquoi","Por eso / por esta razón"],["Grâce à cela","Gracias a eso"]
-  ]},
-  conclusion: {label:"Conclusion / outcome", items:[
-    ["Finalement","Finalmente"],["Heureusement","Afortunadamente"],["En fin de compte","En definitiva / al fin y al cabo"],["Pour terminer","Para terminar"],["En conclusion","En conclusión"]
-  ]}
-};
+// V3.1: roulette uses the exact connector groups and connector lists from the Connector groups library.
+const ROULETTE_TRANSLATIONS = {"À ce moment-là": "En ese momento", "Ensuite": "Después / luego", "Puis": "Luego / después", "Aussitôt": "Inmediatamente", "Peu après": "Poco después", "Quelques instants plus tard": "Unos instantes después", "Soudain": "De repente", "Pendant ce temps": "Mientras tanto", "Une fois sur place": "Una vez allí", "De plus": "Además", "Par ailleurs": "Por otra parte", "En outre": "Además", "Également": "También", "En effet": "En efecto", "Car": "Porque / pues", "Puisque": "Ya que / puesto que", "Étant donné que": "Dado que", "Cependant": "Sin embargo", "Pourtant": "Sin embargo / no obstante", "Toutefois": "No obstante", "Malgré cela": "A pesar de ello", "En revanche": "En cambio", "Alors": "Entonces", "Ainsi": "Así / de este modo", "Par conséquent": "Por consiguiente", "C'est pourquoi": "Por eso / por esta razón", "Grâce à cela": "Gracias a eso", "À la suite de cet événement": "A raíz de este acontecimiento", "Finalement": "Finalmente", "Heureusement": "Afortunadamente", "En fin de compte": "En definitiva / al fin y al cabo", "Pour terminer": "Para terminar"};
 let rouletteGroupKey=null, rouletteSpinning=false;
 const rouletteCanvas=$("rouletteWheel");
 const rouletteCtx=rouletteCanvas.getContext("2d");
-const wheelKeys=Object.keys(ROULETTE_GROUPS);
+const wheelKeys=Object.keys(GROUPS);
 const wheelColors=["#a92c40","#bd755b","#d5a15e","#66816f","#647b91","#89728d"];
 function drawRouletteWheel(){
   const ctx=rouletteCtx, size=rouletteCanvas.width, cx=size/2, cy=size/2, radius=size/2-5, slice=Math.PI*2/wheelKeys.length;
   ctx.clearRect(0,0,size,size);
   wheelKeys.forEach((key,i)=>{
     const start=-Math.PI/2+i*slice, end=start+slice;
-    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,radius,start,end);ctx.closePath();ctx.fillStyle=wheelColors[i];ctx.fill();ctx.strokeStyle="#fff8f1";ctx.lineWidth=3;ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,radius,start,end);ctx.closePath();ctx.fillStyle=wheelColors[i%wheelColors.length];ctx.fill();ctx.strokeStyle="#fff8f1";ctx.lineWidth=3;ctx.stroke();
     ctx.save();ctx.translate(cx,cy);ctx.rotate(start+slice/2);ctx.textAlign="right";ctx.fillStyle="#fffdfa";ctx.font="bold 11px system-ui";
-    const label=ROULETTE_GROUPS[key].label.replace(" / "," · ");
-    const words=label.split(" ");let lines=[],line="";words.forEach(w=>{const test=line?line+" "+w:w;if(ctx.measureText(test).width>105&&line){lines.push(line);line=w;}else line=test;});if(line)lines.push(line);
+    const label=GROUPS[key].label.replace(" / "," · ");
+    const words=label.split(" ");let lines=[],line="";
+    words.forEach(w=>{const test=line?line+" "+w:w;if(ctx.measureText(test).width>105&&line){lines.push(line);line=w;}else line=test;});
+    if(line)lines.push(line);
     lines.slice(0,3).forEach((txt,j)=>ctx.fillText(txt,radius-15,(j-(Math.min(lines.length,3)-1)/2)*13));ctx.restore();
   });
   ctx.beginPath();ctx.arc(cx,cy,36,0,Math.PI*2);ctx.fillStyle="#fffdfa";ctx.fill();ctx.strokeStyle="#e9ddd7";ctx.lineWidth=3;ctx.stroke();ctx.fillStyle="#a92c40";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 13px system-ui";ctx.fillText("TEF",cx,cy);
 }
 function renderRouletteInputs(){
   const wrap=$("rouletteInputs");wrap.innerHTML="";
-  for(let i=0;i<5;i++){
+  const connectors=GROUPS[rouletteGroupKey].connectors;
+  connectors.forEach((connector,i)=>{
     wrap.insertAdjacentHTML("beforeend",`<label class="roulette-field"><span>${i+1}</span><input type="text" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Connector ${i+1}" placeholder="Write a connector…"></label>`);
-  }
+  });
   wrap.querySelector("input")?.focus();
 }
 function spinRoulette(){
@@ -201,25 +185,27 @@ function spinRoulette(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>{rouletteCanvas.style.transition="transform 4s cubic-bezier(.12,.72,.08,1)";rouletteCanvas.style.transform=`rotate(${targetRotation}deg)`;}));
   window.setTimeout(()=>{
     rouletteSpinning=false;$("spinWheel").disabled=false;
-    $("wheelResult").textContent="Your group: "+ROULETTE_GROUPS[rouletteGroupKey].label;
-    $("rouletteGroupTag").textContent=ROULETTE_GROUPS[rouletteGroupKey].label.toUpperCase();
+    $("wheelResult").textContent="Your group: "+GROUPS[rouletteGroupKey].label;
+    $("rouletteGroupTag").textContent=GROUPS[rouletteGroupKey].label.toUpperCase();
+    $("roulettePrompt").textContent=`Write all ${GROUPS[rouletteGroupKey].connectors.length} connectors from this group.`;
+    $("rouletteCount").textContent=`${GROUPS[rouletteGroupKey].connectors.length} CONNECTORS`;
     renderRouletteInputs();$("rouletteEntry").hidden=false;
   },4100);
 }
-function normalizeConnector(s){return s.trim().replace(/[’‘]/g,"'").toLocaleLowerCase("fr-FR").replace(/\s+/g," ");}
+function normalizeConnector(s){return s.trim().replace(/[’‘]/g,"'").toLocaleLowerCase("fr-FR").normalize("NFC").replace(/\s+/g," ");}
 function reviewRoulette(){
   if(!rouletteGroupKey)return;
-  const expected=ROULETTE_GROUPS[rouletteGroupKey].items;
+  const expected=GROUPS[rouletteGroupKey].connectors;
   const typed=[...$("rouletteInputs").querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean);
   if(!typed.length){alert("Write at least one connector before reviewing.");return;}
   const unmatched=[...typed], matched=new Set();
-  expected.forEach(([connector])=>{const idx=unmatched.findIndex(x=>normalizeConnector(x)===normalizeConnector(connector));if(idx>=0){matched.add(connector);unmatched.splice(idx,1);}});
+  expected.forEach(connector=>{const idx=unmatched.findIndex(x=>normalizeConnector(x)===normalizeConnector(connector));if(idx>=0){matched.add(connector);unmatched.splice(idx,1);}});
   const correct=matched.size;
-  $("rouletteScore").textContent=`${correct} / 5 correct`;
+  $("rouletteScore").textContent=`${correct} / ${expected.length} correct`;
   const list=$("rouletteReviewList");list.innerHTML="";
-  expected.forEach(([connector,spanish])=>{
-    const ok=matched.has(connector);
-    list.insertAdjacentHTML("beforeend",`<div class="roulette-review-item ${ok?"is-correct":"is-wrong"}"><span class="review-status">${ok?"✓":"✕"}</span><div class="review-copy"><strong>${connector}</strong><span>${spanish}</span><small>${ok?"Correct spelling":"Not found in your answers"}</small></div></div>`);
+  expected.forEach(connector=>{
+    const ok=matched.has(connector), spanish=ROULETTE_TRANSLATIONS[connector]||"Traducción no disponible";
+    list.insertAdjacentHTML("beforeend",`<div class="roulette-review-item ${ok?"is-correct":"is-wrong"}"><span class="review-status">${ok?"✓":"✕"}</span><div class="review-copy"><strong>${escapeHtml(connector)}</strong><span>${escapeHtml(spanish)}</span><small>${ok?"Correct spelling":"Not found in your answers"}</small></div></div>`);
   });
   const extras=$("rouletteExtras");
   if(unmatched.length){extras.hidden=false;extras.innerHTML=`<strong>Check these entries</strong><div>${unmatched.map(x=>`“${escapeHtml(x)}”`).join(" · ")}</div><small>These entries did not match a connector in this group. Check their spelling or whether they belong to another group.</small>`;}else extras.hidden=true;

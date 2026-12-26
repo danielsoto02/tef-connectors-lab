@@ -42,3 +42,7 @@ Note: connector equivalence depends on context. The accepted choices are intenti
 
 ## V3 — Connector roulette
 V3 adds a spinning connector-group roulette. After the wheel selects a group, type five connectors from memory. The review checks spelling (including accents), shows every expected connector with its Spanish translation, and identifies entries that did not match.
+
+
+### V3.1 update — Connector Roulette
+The roulette now uses the exact same six group names and full connector lists as the Connector groups library. The app creates one typing field per connector in the selected group (not a fixed five), and the answer review lists every connector with its Spanish translation and spelling result.
