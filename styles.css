@@ -10,7 +10,7 @@ main{max-width:780px;margin:auto;padding:26px 18px 60px}
 h1{font:clamp(43px,9vw,65px)/.99 Georgia,serif;letter-spacing:-.04em;margin:0 0 15px}h1 em{color:var(--red);font-weight:400}
 .intro{max-width:590px;color:#625d65;margin:0 0 20px;font-size:15px}
 .stats{display:flex;gap:10px}.stats div{background:#fffdfa;border:1px solid var(--line);border-radius:13px;padding:10px 14px;min-width:90px;display:flex;flex-direction:column}.stats b{font:24px Georgia,serif}.stats span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:0 0 24px}.tab{background:none;border:0;padding:12px 15px;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}.tab.active{color:var(--red);border-color:var(--red)}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;border-bottom:1px solid var(--line);margin:0 0 24px}.tab{background:none;border:0;padding:12px 15px;color:var(--muted);font-weight:700;border-bottom:2px solid transparent}.tab.active{color:var(--red);border-color:var(--red)}
 .view{animation:appear .18s ease}@keyframes appear{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}
 .heading-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}h2{font:30px/1.1 Georgia,serif;margin:0;letter-spacing:-.02em}.counter{font-size:12px;color:var(--muted);font-weight:700}
 .filter-label{display:block;font-size:12px;font-weight:700;margin:0 0 5px}.filter{width:100%;max-width:320px;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);margin-bottom:13px}
